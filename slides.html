@@ -354,7 +354,7 @@
 </div>
 </div>
 </div><div class="column" style="width:45%;">
-<div class="ripple" id="ripple-643066" data-amplitude="0.8" data-frequency="0.8" data-speed="80">
+<div class="ripple" id="ripple-105729" data-amplitude="0.8" data-frequency="0.8" data-speed="80">
 </div>
 
 </div></div>
@@ -378,7 +378,7 @@
 </div>
 </div>
 </div><div class="column" style="width:44%;">
-<div class="particles" id="particles-368702" data-amplitude="20" data-frequency="0.4" data-speed="80">
+<div class="particles" id="particles-680101" data-amplitude="20" data-frequency="0.4" data-speed="80">
 </div>
 
 </div></div>
@@ -406,7 +406,7 @@
 </div>
 </div>
 </div><div class="column" style="width:44%;">
-<div class="ripple" id="ripple-674294" data-amplitude="0.8" data-frequency="0.8" data-speed="80">
+<div class="ripple" id="ripple-668597" data-amplitude="0.8" data-frequency="0.8" data-speed="80">
 </div>
 
 </div></div>
@@ -435,7 +435,7 @@
 </div>
 </div>
 </div><div class="column" style="width:44%;">
-<div class="ripple" id="ripple-800693" data-amplitude="0.75" data-frequency="1" data-speed="100">
+<div class="ripple" id="ripple-898752" data-amplitude="0.75" data-frequency="1" data-speed="100">
 </div>
 
 </div></div>
@@ -464,7 +464,7 @@
 </div>
 </div>
 </div><div class="column" style="width:44%;">
-<div class="particles" id="particles-802866" data-amplitude="2" data-frequency="0.4" data-speed="80">
+<div class="particles" id="particles-251762" data-amplitude="2" data-frequency="0.4" data-speed="80">
 </div>
 
 </div></div>
@@ -495,7 +495,7 @@
 </div>
 </div>
 </div><div class="column" style="width:44%;">
-<div class="ripple" id="ripple-340051" data-amplitude="0.75" data-frequency="0.8" data-speed="80">
+<div class="ripple" id="ripple-437173" data-amplitude="0.75" data-frequency="0.8" data-speed="80">
 </div>
 
 </div></div>
@@ -531,7 +531,7 @@
 </div>
 </div>
 </div><div class="column" style="width:44%;">
-<div class="ripple" id="ripple-243144" data-amplitude="0.75" data-frequency="1" data-speed="100">
+<div class="ripple" id="ripple-674336" data-amplitude="0.75" data-frequency="1" data-speed="100">
 </div>
 
 </div></div>
@@ -3221,7 +3221,7 @@ process = os.sawtooth(220) : fi.lowpass(ORDER, cutoff);
 </div>
 </div><div class="column" style="width:50%;">
 <div class="content" style="padding-left: 5%; width: 110%;">
-<div id="6de9461e" class="cell" data-execution_count="1">
+<div id="035f541e" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -7353,7 +7353,7 @@ declare options "[http:on]";
 </div>
 </div><div class="column" style="width:50%;">
 <div class="content" style="padding-left: 5%; width: 110%;">
-<div id="b550e137" class="cell" data-execution_count="2">
+<div id="cbd3f99e" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -8190,6 +8190,1216 @@ declare options "[http:on]";
 <span id="cb85-17" class="hljs-ln-code"><a href="" aria-label="17"></a>    <span class="co">// Copy the buffer to the right channel to make it stereo:</span></span>
 <span id="cb85-18" class="hljs-ln-code"><a href="" aria-label="18"></a>    memcpy<span class="op">(</span>ptr2<span class="op">,</span> ptr<span class="op">,</span> bufferToFill<span class="op">.</span>numSamples <span class="op">*</span> <span class="kw">sizeof</span><span class="op">(</span><span class="dt">float</span><span class="op">));</span></span>
 <span id="cb85-19" class="hljs-ln-code"><a href="" aria-label="19"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 95%;">
+<div style="opacity: 0.5">
+
+</div>
+<ul>
+<li>Instead of pasting our DSP code into JUCE <strong>by hand</strong>, Faust can <strong>generate a complete JUCE project</strong> from a <code>.dsp</code> file, with the <code>faust2juce</code> script.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>faust2juce ampmod.dsp</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb86" data-filename="faust2juce ampmod.dsp" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb86-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ampmod.dsp</span>
+<span id="cb86-2" class="hljs-ln-code"><a href="" aria-label="2"></a>ampmod/                      # generated folder</span>
+<span id="cb86-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  - FaustPluginProcessor.cpp # our DSP + JUCE glue</span>
+<span id="cb86-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  - ampmod.jucer             # project for the Projucer</span>
+<span id="cb86-5" class="hljs-ln-code"><a href="" aria-label="5"></a>  - CMakeLists.txt           # project for CMake</span>
+<span id="cb86-6" class="hljs-ln-code"><a href="" aria-label="6"></a>  - JuceLibraryCode/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 95%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Instead of pasting our DSP code into JUCE <strong>by hand</strong>, Faust can <strong>generate a complete JUCE project</strong> from a <code>.dsp</code> file, with the <code>faust2juce</code> script.</li>
+</ul>
+</div>
+<ul>
+<li>The project contains <strong>our DSP</strong>, the <strong>glue code</strong> for JUCE, and a <strong>generic interface</strong> (sliders, buttons…) built from our Faust UI elements.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>faust2juce ampmod.dsp</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb87" data-filename="faust2juce ampmod.dsp" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb87-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ampmod.dsp</span>
+<span id="cb87-2" class="hljs-ln-code"><a href="" aria-label="2"></a>ampmod/                      # generated folder</span>
+<span id="cb87-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  - FaustPluginProcessor.cpp # our DSP + JUCE glue</span>
+<span id="cb87-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  - ampmod.jucer             # project for the Projucer</span>
+<span id="cb87-5" class="hljs-ln-code"><a href="" aria-label="5"></a>  - CMakeLists.txt           # project for CMake</span>
+<span id="cb87-6" class="hljs-ln-code"><a href="" aria-label="6"></a>  - JuceLibraryCode/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 95%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Instead of pasting our DSP code into JUCE <strong>by hand</strong>, Faust can <strong>generate a complete JUCE project</strong> from a <code>.dsp</code> file, with the <code>faust2juce</code> script.</li>
+<li>The project contains <strong>our DSP</strong>, the <strong>glue code</strong> for JUCE, and a <strong>generic interface</strong> (sliders, buttons…) built from our Faust UI elements.</li>
+</ul>
+</div>
+<ul>
+<li>We will build it with <strong>CMake</strong>: it works the <strong>same way on macOS and Windows</strong>, and it <strong>downloads JUCE automatically</strong> (no Projucer needed).</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>faust2juce ampmod.dsp</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb88" data-filename="faust2juce ampmod.dsp" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb88-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ampmod.dsp</span>
+<span id="cb88-2" class="hljs-ln-code"><a href="" aria-label="2"></a>ampmod/                      # generated folder</span>
+<span id="cb88-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  - FaustPluginProcessor.cpp # our DSP + JUCE glue</span>
+<span id="cb88-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  - ampmod.jucer             # project for the Projucer</span>
+<span id="cb88-5" class="hljs-ln-code"><a href="" aria-label="5"></a>  - CMakeLists.txt           # project for CMake</span>
+<span id="cb88-6" class="hljs-ln-code"><a href="" aria-label="6"></a>  - JuceLibraryCode/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-3" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 95%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Instead of pasting our DSP code into JUCE <strong>by hand</strong>, Faust can <strong>generate a complete JUCE project</strong> from a <code>.dsp</code> file, with the <code>faust2juce</code> script.</li>
+<li>The project contains <strong>our DSP</strong>, the <strong>glue code</strong> for JUCE, and a <strong>generic interface</strong> (sliders, buttons…) built from our Faust UI elements.</li>
+<li>We will build it with <strong>CMake</strong>: it works the <strong>same way on macOS and Windows</strong>, and it <strong>downloads JUCE automatically</strong> (no Projucer needed).</li>
+</ul>
+</div>
+<ul>
+<li>One build gives us <strong>both</strong> a <strong>standalone application</strong> and a <strong>VST3 plugin</strong> (and an <strong>AU</strong> plugin on macOS).</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>faust2juce ampmod.dsp</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb89" data-filename="faust2juce ampmod.dsp" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb89-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ampmod.dsp</span>
+<span id="cb89-2" class="hljs-ln-code"><a href="" aria-label="2"></a>ampmod/                      # generated folder</span>
+<span id="cb89-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  - FaustPluginProcessor.cpp # our DSP + JUCE glue</span>
+<span id="cb89-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  - ampmod.jucer             # project for the Projucer</span>
+<span id="cb89-5" class="hljs-ln-code"><a href="" aria-label="5"></a>  - CMakeLists.txt           # project for CMake</span>
+<span id="cb89-6" class="hljs-ln-code"><a href="" aria-label="6"></a>  - JuceLibraryCode/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-what-to-install" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: what to install</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns">
+<div class="column" style="width:48%;">
+<h3 id="macos">macOS</h3>
+<div style="font-size: 80%;">
+<ul>
+<li><strong>Xcode</strong> (App Store), then in a <strong>Terminal</strong>:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb90"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb90-1"><a href="" aria-label="1"></a><span class="ex">xcode-select</span> <span class="at">--install</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong>Faust</strong> (2.95.5 or newer) and <strong>CMake</strong>, with <a href="https://brew.sh">Homebrew</a>:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb91"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb91-1"><a href="" aria-label="1"></a><span class="ex">brew</span> install faust cmake</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Check that everything is found:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb92"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb92-1"><a href="" aria-label="1"></a><span class="ex">faust</span> <span class="at">--version</span></span>
+<span id="cb92-2"><a href="" aria-label="2"></a><span class="fu">cmake</span> <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<h3 id="windows">Windows</h3>
+<div style="font-size: 80%;">
+<ul>
+<li><strong>Visual Studio 2026</strong> (Community), with the <strong><em>Desktop development with C++</em></strong> workload (it includes <strong>CMake</strong>).</li>
+<li><strong><a href="https://git-scm.com/download/win">Git for Windows</a></strong>: it also installs <strong><em>Git Bash</em></strong>, which we need to run <code>faust2juce</code>.</li>
+<li><strong>Faust</strong> (2.95.5 or newer): <code>Faust-...-win64.exe</code> from the <a href="https://github.com/grame-cncm/faust/releases">Faust releases</a>.</li>
+<li>In <strong>Git Bash</strong>, check that Faust is found:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb93"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb93-1"><a href="" aria-label="1"></a><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span><span class="st">"</span><span class="va">$PATH</span><span class="st">:/c/Program Files/Faust/bin"</span></span>
+<span id="cb93-2"><a href="" aria-label="2"></a><span class="ex">faust</span> <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-1-generate-the-project" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: (1) generate the project</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 95%;">
+<div style="opacity: 0.5">
+
+</div>
+<ul>
+<li>Open a <strong>Terminal</strong> (macOS) or <strong>Git Bash</strong> (Windows), go to the folder of your <code>.dsp</code> file, and run <code>faust2juce</code> on it.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal (macOS)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb94" data-filename="Terminal (macOS)" data-code-line-numbers="1-3|5-8|10-11"><pre class="sourceCode numberSource bash number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode bash hljs"><span id="cb94-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="bu">cd</span> ~/Documents/my-project</span>
+<span id="cb94-2" class="hljs-ln-code"><a href="" aria-label="2"></a><span class="ex">faust2juce</span> ampmod.dsp</span>
+<span id="cb94-3" class="hljs-ln-code"><a href="" aria-label="3"></a><span class="fu">ls</span> ampmod</span>
+<span id="cb94-4" class="hljs-ln-code"><a href="" aria-label="4"></a></span>
+<span id="cb94-5" class="hljs-ln-code"><a href="" aria-label="5"></a><span class="co"># Git Bash (Windows):</span></span>
+<span id="cb94-6" class="hljs-ln-code"><a href="" aria-label="6"></a><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span><span class="st">"</span><span class="va">$PATH</span><span class="st">:/c/Program Files/Faust/bin"</span></span>
+<span id="cb94-7" class="hljs-ln-code"><a href="" aria-label="7"></a><span class="bu">cd</span> ~/Documents/my-project</span>
+<span id="cb94-8" class="hljs-ln-code"><a href="" aria-label="8"></a><span class="ex">faust2juce</span> ampmod.dsp</span>
+<span id="cb94-9" class="hljs-ln-code"><a href="" aria-label="9"></a></span>
+<span id="cb94-10" class="hljs-ln-code"><a href="" aria-label="10"></a><span class="co"># A MIDI synthesizer with 8 voices:</span></span>
+<span id="cb94-11" class="hljs-ln-code"><a href="" aria-label="11"></a><span class="ex">faust2juce</span> <span class="at">-midi</span> <span class="at">-nvoices</span> 8 mysynth.dsp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-1-generate-the-project-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: (1) generate the project</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 95%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Open a <strong>Terminal</strong> (macOS) or <strong>Git Bash</strong> (Windows), go to the folder of your <code>.dsp</code> file, and run <code>faust2juce</code> on it.</li>
+</ul>
+</div>
+<ul>
+<li>It creates a <strong>folder with the same name</strong> as the <code>.dsp</code> file.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal (macOS)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb95" data-filename="Terminal (macOS)" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode bash hljs"><span id="cb95-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="bu">cd</span> ~/Documents/my-project</span>
+<span id="cb95-2" class="hljs-ln-code"><a href="" aria-label="2"></a><span class="ex">faust2juce</span> ampmod.dsp</span>
+<span id="cb95-3" class="hljs-ln-code"><a href="" aria-label="3"></a><span class="fu">ls</span> ampmod</span>
+<span id="cb95-4" class="hljs-ln-code"><a href="" aria-label="4"></a></span>
+<span id="cb95-5" class="hljs-ln-code"><a href="" aria-label="5"></a><span class="co"># Git Bash (Windows):</span></span>
+<span id="cb95-6" class="hljs-ln-code"><a href="" aria-label="6"></a><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span><span class="st">"</span><span class="va">$PATH</span><span class="st">:/c/Program Files/Faust/bin"</span></span>
+<span id="cb95-7" class="hljs-ln-code"><a href="" aria-label="7"></a><span class="bu">cd</span> ~/Documents/my-project</span>
+<span id="cb95-8" class="hljs-ln-code"><a href="" aria-label="8"></a><span class="ex">faust2juce</span> ampmod.dsp</span>
+<span id="cb95-9" class="hljs-ln-code"><a href="" aria-label="9"></a></span>
+<span id="cb95-10" class="hljs-ln-code"><a href="" aria-label="10"></a><span class="co"># A MIDI synthesizer with 8 voices:</span></span>
+<span id="cb95-11" class="hljs-ln-code"><a href="" aria-label="11"></a><span class="ex">faust2juce</span> <span class="at">-midi</span> <span class="at">-nvoices</span> 8 mysynth.dsp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-1-generate-the-project-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: (1) generate the project</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 95%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Open a <strong>Terminal</strong> (macOS) or <strong>Git Bash</strong> (Windows), go to the folder of your <code>.dsp</code> file, and run <code>faust2juce</code> on it.</li>
+<li>It creates a <strong>folder with the same name</strong> as the <code>.dsp</code> file.</li>
+</ul>
+</div>
+<ul>
+<li>For a <strong>synthesizer</strong> played with <strong>MIDI</strong>, add <code>-midi -nvoices 8</code> (8 voices of polyphony).</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal (macOS)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb96" data-filename="Terminal (macOS)" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode bash hljs"><span id="cb96-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="bu">cd</span> ~/Documents/my-project</span>
+<span id="cb96-2" class="hljs-ln-code"><a href="" aria-label="2"></a><span class="ex">faust2juce</span> ampmod.dsp</span>
+<span id="cb96-3" class="hljs-ln-code"><a href="" aria-label="3"></a><span class="fu">ls</span> ampmod</span>
+<span id="cb96-4" class="hljs-ln-code"><a href="" aria-label="4"></a></span>
+<span id="cb96-5" class="hljs-ln-code"><a href="" aria-label="5"></a><span class="co"># Git Bash (Windows):</span></span>
+<span id="cb96-6" class="hljs-ln-code"><a href="" aria-label="6"></a><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span><span class="st">"</span><span class="va">$PATH</span><span class="st">:/c/Program Files/Faust/bin"</span></span>
+<span id="cb96-7" class="hljs-ln-code"><a href="" aria-label="7"></a><span class="bu">cd</span> ~/Documents/my-project</span>
+<span id="cb96-8" class="hljs-ln-code"><a href="" aria-label="8"></a><span class="ex">faust2juce</span> ampmod.dsp</span>
+<span id="cb96-9" class="hljs-ln-code"><a href="" aria-label="9"></a></span>
+<span id="cb96-10" class="hljs-ln-code"><a href="" aria-label="10"></a><span class="co"># A MIDI synthesizer with 8 voices:</span></span>
+<span id="cb96-11" class="hljs-ln-code"><a href="" aria-label="11"></a><span class="ex">faust2juce</span> <span class="at">-midi</span> <span class="at">-nvoices</span> 8 mysynth.dsp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-2-build-it" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: (2) build it</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Open a <strong>Terminal</strong> (macOS) or <strong>Git Bash</strong> (Windows), go to the folder of your <code>.dsp</code> file, and run <code>faust2juce</code> on it.</li>
+</ul>
+</div>
+<ul>
+<li>From the <strong>same folder</strong>, two <strong>CMake</strong> commands: the first one <strong>prepares</strong> the build (in a <code>build/</code> folder), the second one <strong>compiles</strong>.
+<ul>
+<li>On <strong>Windows</strong>, run them in the <strong><em>Developer PowerShell for VS 2026</em></strong> (start menu).</li>
+</ul></li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal / Developer PowerShell</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb97" data-filename="Terminal / Developer PowerShell" data-code-line-numbers="1|2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb97-1"><a href="" aria-label="1"></a><span class="fu">cmake</span> <span class="at">-S</span> ampmod <span class="at">-B</span> build <span class="at">-DCMAKE_BUILD_TYPE</span><span class="op">=</span>Release</span>
+<span id="cb97-2"><a href="" aria-label="2"></a><span class="fu">cmake</span> <span class="at">--build</span> build <span class="at">--config</span> Release</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>~/Documents/my-project</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb98" data-filename="~/Documents/my-project" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb98-1"><a href="" aria-label="1"></a>ampmod.dsp</span>
+<span id="cb98-2"><a href="" aria-label="2"></a>ampmod/    # generated by faust2juce</span>
+<span id="cb98-3"><a href="" aria-label="3"></a>build/     # generated by CMake</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-2-build-it-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: (2) build it</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Open a <strong>Terminal</strong> (macOS) or <strong>Git Bash</strong> (Windows), go to the folder of your <code>.dsp</code> file, and run <code>faust2juce</code> on it.</li>
+<li>From the <strong>same folder</strong>, two <strong>CMake</strong> commands: the first one <strong>prepares</strong> the build (in a <code>build/</code> folder), the second one <strong>compiles</strong>.
+<ul>
+<li>On <strong>Windows</strong>, run them in the <strong><em>Developer PowerShell for VS 2026</em></strong> (start menu).</li>
+</ul></li>
+</ul>
+</div>
+<ul>
+<li>The <strong>first time</strong>, CMake <strong>downloads JUCE</strong> and compiles it: it takes a few minutes. The next times are <strong>much faster</strong>.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal / Developer PowerShell</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb99" data-filename="Terminal / Developer PowerShell" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb99-1"><a href="" aria-label="1"></a><span class="fu">cmake</span> <span class="at">-S</span> ampmod <span class="at">-B</span> build <span class="at">-DCMAKE_BUILD_TYPE</span><span class="op">=</span>Release</span>
+<span id="cb99-2"><a href="" aria-label="2"></a><span class="fu">cmake</span> <span class="at">--build</span> build <span class="at">--config</span> Release</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>~/Documents/my-project</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb100" data-filename="~/Documents/my-project" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb100-1"><a href="" aria-label="1"></a>ampmod.dsp</span>
+<span id="cb100-2"><a href="" aria-label="2"></a>ampmod/    # generated by faust2juce</span>
+<span id="cb100-3"><a href="" aria-label="3"></a>build/     # generated by CMake</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-2-build-it-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: (2) build it</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Open a <strong>Terminal</strong> (macOS) or <strong>Git Bash</strong> (Windows), go to the folder of your <code>.dsp</code> file, and run <code>faust2juce</code> on it.</li>
+<li>From the <strong>same folder</strong>, two <strong>CMake</strong> commands: the first one <strong>prepares</strong> the build (in a <code>build/</code> folder), the second one <strong>compiles</strong>.
+<ul>
+<li>On <strong>Windows</strong>, run them in the <strong><em>Developer PowerShell for VS 2026</em></strong> (start menu).</li>
+</ul></li>
+<li>The <strong>first time</strong>, CMake <strong>downloads JUCE</strong> and compiles it: it takes a few minutes. The next times are <strong>much faster</strong>.</li>
+</ul>
+</div>
+<ul>
+<li>Keep <code>build/</code> <strong>next to</strong> the generated folder, not inside it: <code>faust2juce</code> <strong>erases</strong> its folder every time it runs.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal / Developer PowerShell</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb101" data-filename="Terminal / Developer PowerShell" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb101-1"><a href="" aria-label="1"></a><span class="fu">cmake</span> <span class="at">-S</span> ampmod <span class="at">-B</span> build <span class="at">-DCMAKE_BUILD_TYPE</span><span class="op">=</span>Release</span>
+<span id="cb101-2"><a href="" aria-label="2"></a><span class="fu">cmake</span> <span class="at">--build</span> build <span class="at">--config</span> Release</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>~/Documents/my-project</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb102" data-filename="~/Documents/my-project" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb102-1"><a href="" aria-label="1"></a>ampmod.dsp</span>
+<span id="cb102-2"><a href="" aria-label="2"></a>ampmod/    # generated by faust2juce</span>
+<span id="cb102-3"><a href="" aria-label="3"></a>build/     # generated by CMake</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-3-try-it" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: (3) try it</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+
+</div>
+<ul>
+<li>Everything is in <code>build/ampmod_artefacts/Release/</code>.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>build/ampmod_artefacts/Release/</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb103" data-filename="build/ampmod_artefacts/Release/" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb103-1" class="hljs-ln-code"><a href="" aria-label="1"></a>- Standalone/</span>
+<span id="cb103-2" class="hljs-ln-code"><a href="" aria-label="2"></a>    - ampmod.app        # macOS</span>
+<span id="cb103-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    - ampmod.exe        # Windows</span>
+<span id="cb103-4" class="hljs-ln-code"><a href="" aria-label="4"></a>- VST3/</span>
+<span id="cb103-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    - ampmod.vst3</span>
+<span id="cb103-6" class="hljs-ln-code"><a href="" aria-label="6"></a>- AU/                   # macOS only</span>
+<span id="cb103-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    - ampmod.component</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-3-try-it-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: (3) try it</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Everything is in <code>build/ampmod_artefacts/Release/</code>.</li>
+</ul>
+</div>
+<ul>
+<li>Start with the <strong>standalone</strong> application: <code>ampmod.app</code> (macOS) or <code>ampmod.exe</code> (Windows).</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>build/ampmod_artefacts/Release/</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb104" data-filename="build/ampmod_artefacts/Release/" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb104-1" class="hljs-ln-code"><a href="" aria-label="1"></a>- Standalone/</span>
+<span id="cb104-2" class="hljs-ln-code"><a href="" aria-label="2"></a>    - ampmod.app        # macOS</span>
+<span id="cb104-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    - ampmod.exe        # Windows</span>
+<span id="cb104-4" class="hljs-ln-code"><a href="" aria-label="4"></a>- VST3/</span>
+<span id="cb104-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    - ampmod.vst3</span>
+<span id="cb104-6" class="hljs-ln-code"><a href="" aria-label="6"></a>- AU/                   # macOS only</span>
+<span id="cb104-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    - ampmod.component</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-3-try-it-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: (3) try it</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Everything is in <code>build/ampmod_artefacts/Release/</code>.</li>
+<li>Start with the <strong>standalone</strong> application: <code>ampmod.app</code> (macOS) or <code>ampmod.exe</code> (Windows).</li>
+</ul>
+</div>
+<ul>
+<li>To use the <strong>VST3 plugin</strong> in a <strong>DAW</strong> (Reaper, Ableton Live…), copy <code>ampmod.vst3</code> to the <strong>plugin folder</strong> of your system, then <strong>rescan</strong> the plugins in your DAW:
+<ul>
+<li><strong>macOS</strong>: <code>~/Library/Audio/Plug-Ins/VST3/</code></li>
+<li><strong>Windows</strong>: <code>C:\Program Files\Common Files\VST3\</code></li>
+</ul></li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>build/ampmod_artefacts/Release/</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb105" data-filename="build/ampmod_artefacts/Release/" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb105-1" class="hljs-ln-code"><a href="" aria-label="1"></a>- Standalone/</span>
+<span id="cb105-2" class="hljs-ln-code"><a href="" aria-label="2"></a>    - ampmod.app        # macOS</span>
+<span id="cb105-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    - ampmod.exe        # Windows</span>
+<span id="cb105-4" class="hljs-ln-code"><a href="" aria-label="4"></a>- VST3/</span>
+<span id="cb105-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    - ampmod.vst3</span>
+<span id="cb105-6" class="hljs-ln-code"><a href="" aria-label="6"></a>- AU/                   # macOS only</span>
+<span id="cb105-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    - ampmod.component</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-4-change-the-dsp-rebuild" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: (4) change the DSP, rebuild</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+
+</div>
+<ul>
+<li>Each time you <strong>modify</strong> your <code>.dsp</code> file: run <code>faust2juce</code> again, then <strong>only the second</strong> CMake command.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>after each change</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb106" data-filename="after each change" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode bash hljs"><span id="cb106-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="ex">faust2juce</span> ampmod.dsp</span>
+<span id="cb106-2" class="hljs-ln-code"><a href="" aria-label="2"></a><span class="fu">cmake</span> <span class="at">--build</span> build <span class="at">--config</span> Release</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-4-change-the-dsp-rebuild-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: (4) change the DSP, rebuild</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Each time you <strong>modify</strong> your <code>.dsp</code> file: run <code>faust2juce</code> again, then <strong>only the second</strong> CMake command.</li>
+</ul>
+</div>
+<ul>
+<li>On <strong>macOS</strong>, add <code>-DFAUST_COPY_PLUGINS=ON</code> to the first CMake command (once): the plugins are then <strong>copied automatically</strong> to the plugin folders after each build.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>after each change</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb107" data-filename="after each change" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode bash hljs"><span id="cb107-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="ex">faust2juce</span> ampmod.dsp</span>
+<span id="cb107-2" class="hljs-ln-code"><a href="" aria-label="2"></a><span class="fu">cmake</span> <span class="at">--build</span> build <span class="at">--config</span> Release</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-4-change-the-dsp-rebuild-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: (4) change the DSP, rebuild</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Each time you <strong>modify</strong> your <code>.dsp</code> file: run <code>faust2juce</code> again, then <strong>only the second</strong> CMake command.</li>
+<li>On <strong>macOS</strong>, add <code>-DFAUST_COPY_PLUGINS=ON</code> to the first CMake command (once): the plugins are then <strong>copied automatically</strong> to the plugin folders after each build.</li>
+</ul>
+</div>
+<ul>
+<li>If <code>faust2juce</code> doesn’t work on your computer, <strong>the generated folder is the same for every system</strong>: generate it on another computer (a classmate, or me), copy it, and do step <strong>(2)</strong>.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>after each change</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb108" data-filename="after each change" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode bash hljs"><span id="cb108-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="ex">faust2juce</span> ampmod.dsp</span>
+<span id="cb108-2" class="hljs-ln-code"><a href="" aria-label="2"></a><span class="fu">cmake</span> <span class="at">--build</span> build <span class="at">--config</span> Release</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-with-the-projucer" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: with the Projucer</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+
+</div>
+<ul>
+<li>We can also open the generated <code>.jucer</code> file with the <strong>Projucer</strong>, like in our first tutorial. Two things to know:
+<ul>
+<li>It looks for the <strong>JUCE modules</strong> in <code>../../modules</code>: either <strong>move the folder</strong> into <code>JUCE/examples/</code>, or give the path to <code>faust2juce</code> with <code>-jucemodulesdir</code>.</li>
+<li>Its exporters are <strong>Xcode</strong>, <strong>Visual Studio 2019</strong> and <strong>2022</strong>: on Windows, <strong>add</strong> a <strong><em>Visual Studio 2026</em></strong> exporter in the Projucer.</li>
+</ul></li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal (macOS)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb109" data-filename="Terminal (macOS)" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode bash hljs"><span id="cb109-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="ex">faust2juce</span> <span class="at">-jucemodulesdir</span> ~/JUCE/modules ampmod.dsp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2juce-with-the-projucer-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2juce: with the Projucer</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>We can also open the generated <code>.jucer</code> file with the <strong>Projucer</strong>, like in our first tutorial. Two things to know:
+<ul>
+<li>It looks for the <strong>JUCE modules</strong> in <code>../../modules</code>: either <strong>move the folder</strong> into <code>JUCE/examples/</code>, or give the path to <code>faust2juce</code> with <code>-jucemodulesdir</code>.</li>
+<li>Its exporters are <strong>Xcode</strong>, <strong>Visual Studio 2019</strong> and <strong>2022</strong>: on Windows, <strong>add</strong> a <strong><em>Visual Studio 2026</em></strong> exporter in the Projucer.</li>
+</ul></li>
+</ul>
+</div>
+<ul>
+<li>Use <strong>either</strong> CMake <strong>or</strong> the Projucer on the same generated folder, not both: saving in the Projucer <strong>replaces</strong> a file used by the CMake build.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal (macOS)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb110" data-filename="Terminal (macOS)" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode bash hljs"><span id="cb110-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="ex">faust2juce</span> <span class="at">-jucemodulesdir</span> ~/JUCE/modules ampmod.dsp</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="max-rnbo" class="title-slide slide level1 center">
+<h1>Max &amp; RNBO</h1>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust-in-max-two-routes" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Faust in Max: two routes</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+
+</div>
+<ul>
+<li><strong><em><code>faustgen~</code></em></strong>: a Max object that <strong>contains the Faust compiler</strong>. We write (or load) Faust code in Max, it is <strong>compiled on the fly</strong> when we close the editor: ideal for <strong>prototyping</strong>.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>two routes</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb111" data-filename="two routes" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb111-1" class="hljs-ln-code"><a href="" aria-label="1"></a>faustgen~</span>
+<span id="cb111-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  .dsp ──► faustgen~ (Max)</span>
+<span id="cb111-3" class="hljs-ln-code"><a href="" aria-label="3"></a>         compiled when the</span>
+<span id="cb111-4" class="hljs-ln-code"><a href="" aria-label="4"></a>         editor is closed</span>
+<span id="cb111-5" class="hljs-ln-code"><a href="" aria-label="5"></a></span>
+<span id="cb111-6" class="hljs-ln-code"><a href="" aria-label="6"></a>RNBO</span>
+<span id="cb111-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  .dsp ──► faust2rnbo ──► codebox~ in rnbo~</span>
+<span id="cb111-8" class="hljs-ln-code"><a href="" aria-label="8"></a>                         └─► export: VST3/AU,</span>
+<span id="cb111-9" class="hljs-ln-code"><a href="" aria-label="9"></a>                             Web, Pi, C++</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust-in-max-two-routes-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Faust in Max: two routes</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li><strong><em><code>faustgen~</code></em></strong>: a Max object that <strong>contains the Faust compiler</strong>. We write (or load) Faust code in Max, it is <strong>compiled on the fly</strong> when we close the editor: ideal for <strong>prototyping</strong>.</li>
+</ul>
+</div>
+<ul>
+<li><strong><em>RNBO</em></strong>: Max’s environment for patches that can be <strong>exported</strong> (VST3/AU plug-ins, Web, Raspberry Pi, C++). RNBO doesn’t run Faust itself: Faust <strong>translates</strong> our program into RNBO’s own language (<strong><em>codebox</em></strong>).</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>two routes</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb112" data-filename="two routes" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb112-1" class="hljs-ln-code"><a href="" aria-label="1"></a>faustgen~</span>
+<span id="cb112-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  .dsp ──► faustgen~ (Max)</span>
+<span id="cb112-3" class="hljs-ln-code"><a href="" aria-label="3"></a>         compiled when the</span>
+<span id="cb112-4" class="hljs-ln-code"><a href="" aria-label="4"></a>         editor is closed</span>
+<span id="cb112-5" class="hljs-ln-code"><a href="" aria-label="5"></a></span>
+<span id="cb112-6" class="hljs-ln-code"><a href="" aria-label="6"></a>RNBO</span>
+<span id="cb112-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  .dsp ──► faust2rnbo ──► codebox~ in rnbo~</span>
+<span id="cb112-8" class="hljs-ln-code"><a href="" aria-label="8"></a>                         └─► export: VST3/AU,</span>
+<span id="cb112-9" class="hljs-ln-code"><a href="" aria-label="9"></a>                             Web, Pi, C++</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust-in-max-two-routes-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">Faust in Max: two routes</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li><strong><em><code>faustgen~</code></em></strong>: a Max object that <strong>contains the Faust compiler</strong>. We write (or load) Faust code in Max, it is <strong>compiled on the fly</strong> when we close the editor: ideal for <strong>prototyping</strong>.</li>
+<li><strong><em>RNBO</em></strong>: Max’s environment for patches that can be <strong>exported</strong> (VST3/AU plug-ins, Web, Raspberry Pi, C++). RNBO doesn’t run Faust itself: Faust <strong>translates</strong> our program into RNBO’s own language (<strong><em>codebox</em></strong>).</li>
+</ul>
+</div>
+<ul>
+<li><code>faustgen~</code> is free; RNBO needs a <strong>licence</strong>, separate from Max’s.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>two routes</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb113" data-filename="two routes" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb113-1" class="hljs-ln-code"><a href="" aria-label="1"></a>faustgen~</span>
+<span id="cb113-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  .dsp ──► faustgen~ (Max)</span>
+<span id="cb113-3" class="hljs-ln-code"><a href="" aria-label="3"></a>         compiled when the</span>
+<span id="cb113-4" class="hljs-ln-code"><a href="" aria-label="4"></a>         editor is closed</span>
+<span id="cb113-5" class="hljs-ln-code"><a href="" aria-label="5"></a></span>
+<span id="cb113-6" class="hljs-ln-code"><a href="" aria-label="6"></a>RNBO</span>
+<span id="cb113-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  .dsp ──► faust2rnbo ──► codebox~ in rnbo~</span>
+<span id="cb113-8" class="hljs-ln-code"><a href="" aria-label="8"></a>                         └─► export: VST3/AU,</span>
+<span id="cb113-9" class="hljs-ln-code"><a href="" aria-label="9"></a>                             Web, Pi, C++</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faustgen-install" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faustgen: install</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+
+</div>
+<ul>
+<li>Download <code>faustgen</code> from the <strong>Faust releases page</strong> on GitHub (<code>grame-cncm/faust</code>, <em>Assets</em>):
+<ul>
+<li><strong>macOS</strong>: <code>faustgen-&lt;version&gt;-arm64.dmg</code> (Apple Silicon) or <code>-x64.dmg</code> (Intel).</li>
+<li><strong>Windows</strong>: <code>faustgen-&lt;version&gt;-win64.zip</code>.</li>
+</ul></li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>where to copy</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb114" data-filename="where to copy" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb114-1" class="hljs-ln-code"><a href="" aria-label="1"></a>faustgen/  ──►  Documents/Max 9/Packages/</span>
+<span id="cb114-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
+<span id="cb114-3" class="hljs-ln-code"><a href="" aria-label="3"></a>sndfile.dll (Windows)</span>
+<span id="cb114-4" class="hljs-ln-code"><a href="" aria-label="4"></a>           ──►  C:\Program Files\Cycling '74\Max 9\</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faustgen-install-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faustgen: install</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Download <code>faustgen</code> from the <strong>Faust releases page</strong> on GitHub (<code>grame-cncm/faust</code>, <em>Assets</em>):
+<ul>
+<li><strong>macOS</strong>: <code>faustgen-&lt;version&gt;-arm64.dmg</code> (Apple Silicon) or <code>-x64.dmg</code> (Intel).</li>
+<li><strong>Windows</strong>: <code>faustgen-&lt;version&gt;-win64.zip</code>.</li>
+</ul></li>
+</ul>
+</div>
+<ul>
+<li>Copy the <code>faustgen</code> <strong>folder</strong> into Max’s <code>Packages</code> folder, then <strong>restart Max</strong>.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>where to copy</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb115" data-filename="where to copy" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb115-1" class="hljs-ln-code"><a href="" aria-label="1"></a>faustgen/  ──►  Documents/Max 9/Packages/</span>
+<span id="cb115-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
+<span id="cb115-3" class="hljs-ln-code"><a href="" aria-label="3"></a>sndfile.dll (Windows)</span>
+<span id="cb115-4" class="hljs-ln-code"><a href="" aria-label="4"></a>           ──►  C:\Program Files\Cycling '74\Max 9\</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faustgen-install-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faustgen: install</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Download <code>faustgen</code> from the <strong>Faust releases page</strong> on GitHub (<code>grame-cncm/faust</code>, <em>Assets</em>):
+<ul>
+<li><strong>macOS</strong>: <code>faustgen-&lt;version&gt;-arm64.dmg</code> (Apple Silicon) or <code>-x64.dmg</code> (Intel).</li>
+<li><strong>Windows</strong>: <code>faustgen-&lt;version&gt;-win64.zip</code>.</li>
+</ul></li>
+<li>Copy the <code>faustgen</code> <strong>folder</strong> into Max’s <code>Packages</code> folder, then <strong>restart Max</strong>.</li>
+</ul>
+</div>
+<ul>
+<li><strong>Windows</strong> only: also copy <code>sndfile.dll</code> into Max’s install folder. If Max complains about a missing <code>msvcp140.dll</code> or <code>vcruntime140.dll</code>, run <code>vc_redist.x64.exe</code> (both files are in the zip).</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>where to copy</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb116" data-filename="where to copy" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb116-1" class="hljs-ln-code"><a href="" aria-label="1"></a>faustgen/  ──►  Documents/Max 9/Packages/</span>
+<span id="cb116-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
+<span id="cb116-3" class="hljs-ln-code"><a href="" aria-label="3"></a>sndfile.dll (Windows)</span>
+<span id="cb116-4" class="hljs-ln-code"><a href="" aria-label="4"></a>           ──►  C:\Program Files\Cycling '74\Max 9\</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faustgen-write-faust-in-max" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faustgen: write Faust in Max</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+
+</div>
+<ul>
+<li>Create a <code>faustgen~</code> object (by default: a stereo pass-through), <strong>double-click</strong> on it → <strong><em>Edit DSP code</em></strong>.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Max patch</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb117" data-filename="Max patch" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb117-1" class="hljs-ln-code"><a href="" aria-label="1"></a>[ Attack 0.1 (    [ Trigger 1 (</span>
+<span id="cb117-2" class="hljs-ln-code"><a href="" aria-label="2"></a>        \          /</span>
+<span id="cb117-3" class="hljs-ln-code"><a href="" aria-label="3"></a>         [faustgen~]</span>
+<span id="cb117-4" class="hljs-ln-code"><a href="" aria-label="4"></a>          |       |</span>
+<span id="cb117-5" class="hljs-ln-code"><a href="" aria-label="5"></a>         [ezdac~    ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faustgen-write-faust-in-max-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faustgen: write Faust in Max</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Create a <code>faustgen~</code> object (by default: a stereo pass-through), <strong>double-click</strong> on it → <strong><em>Edit DSP code</em></strong>.</li>
+</ul>
+</div>
+<ul>
+<li><strong>Close</strong> the editor: the code is <strong>compiled</strong>, and the object gets <strong>as many inlets and outlets</strong> as our <code>process</code> has inputs and outputs.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Max patch</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb118" data-filename="Max patch" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb118-1" class="hljs-ln-code"><a href="" aria-label="1"></a>[ Attack 0.1 (    [ Trigger 1 (</span>
+<span id="cb118-2" class="hljs-ln-code"><a href="" aria-label="2"></a>        \          /</span>
+<span id="cb118-3" class="hljs-ln-code"><a href="" aria-label="3"></a>         [faustgen~]</span>
+<span id="cb118-4" class="hljs-ln-code"><a href="" aria-label="4"></a>          |       |</span>
+<span id="cb118-5" class="hljs-ln-code"><a href="" aria-label="5"></a>         [ezdac~    ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faustgen-write-faust-in-max-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faustgen: write Faust in Max</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Create a <code>faustgen~</code> object (by default: a stereo pass-through), <strong>double-click</strong> on it → <strong><em>Edit DSP code</em></strong>.</li>
+<li><strong>Close</strong> the editor: the code is <strong>compiled</strong>, and the object gets <strong>as many inlets and outlets</strong> as our <code>process</code> has inputs and outputs.</li>
+</ul>
+</div>
+<ul>
+<li><strong>Sliders and buttons</strong> are controlled with <strong>messages</strong> in the <strong>left inlet</strong>: <code>&lt;label&gt; &lt;value&gt;</code>. <strong><em>View DSP parameters</em></strong> (double-click menu) prints their names in the <strong>Max console</strong>.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Max patch</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb119" data-filename="Max patch" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode hljs"><span id="cb119-1" class="hljs-ln-code"><a href="" aria-label="1"></a>[ Attack 0.1 (    [ Trigger 1 (</span>
+<span id="cb119-2" class="hljs-ln-code"><a href="" aria-label="2"></a>        \          /</span>
+<span id="cb119-3" class="hljs-ln-code"><a href="" aria-label="3"></a>         [faustgen~]</span>
+<span id="cb119-4" class="hljs-ln-code"><a href="" aria-label="4"></a>          |       |</span>
+<span id="cb119-5" class="hljs-ln-code"><a href="" aria-label="5"></a>         [ezdac~    ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faustgen-from-a-.dsp-file" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faustgen: from a .dsp file</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+
+</div>
+<ul>
+<li>We can also keep our code in a <code>.dsp</code> file, edited in our <strong>usual editor</strong>: the <code>read file.dsp</code> message <strong>loads and compiles</strong> it. After each change, send <code>read</code> again.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb120" data-filename="Terminal" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode bash hljs"><span id="cb120-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="ex">faust2gen</span> modulation-3.dsp</span>
+<span id="cb120-2" class="hljs-ln-code"><a href="" aria-label="2"></a><span class="co"># ──► modulation-3.maxpat</span></span>
+<span id="cb120-3" class="hljs-ln-code"><a href="" aria-label="3"></a><span class="co">#     ui.js</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faustgen-from-a-.dsp-file-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faustgen: from a .dsp file</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>We can also keep our code in a <code>.dsp</code> file, edited in our <strong>usual editor</strong>: the <code>read file.dsp</code> message <strong>loads and compiles</strong> it. After each change, send <code>read</code> again.</li>
+</ul>
+</div>
+<ul>
+<li><code>faust2gen</code> writes a <strong>ready-made patch</strong> for a <code>.dsp</code>: a <code>faustgen~</code> with this <code>read</code> message, and <strong>sliders created automatically</strong> after each compilation. Keep the <code>.maxpat</code>, <code>ui.js</code> and <code>.dsp</code> files <strong>in the same folder</strong>.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb121" data-filename="Terminal" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode bash hljs"><span id="cb121-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="ex">faust2gen</span> modulation-3.dsp</span>
+<span id="cb121-2" class="hljs-ln-code"><a href="" aria-label="2"></a><span class="co"># ──► modulation-3.maxpat</span></span>
+<span id="cb121-3" class="hljs-ln-code"><a href="" aria-label="3"></a><span class="co">#     ui.js</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faustgen-from-a-.dsp-file-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faustgen: from a .dsp file</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>We can also keep our code in a <code>.dsp</code> file, edited in our <strong>usual editor</strong>: the <code>read file.dsp</code> message <strong>loads and compiles</strong> it. After each change, send <code>read</code> again.</li>
+<li><code>faust2gen</code> writes a <strong>ready-made patch</strong> for a <code>.dsp</code>: a <code>faustgen~</code> with this <code>read</code> message, and <strong>sliders created automatically</strong> after each compilation. Keep the <code>.maxpat</code>, <code>ui.js</code> and <code>.dsp</code> files <strong>in the same folder</strong>.</li>
+</ul>
+</div>
+<ul>
+<li><code>-nvoices 8</code>: a <strong>polyphonic</strong> patch, played with MIDI.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb122" data-filename="Terminal" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode bash hljs"><span id="cb122-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="ex">faust2gen</span> modulation-3.dsp</span>
+<span id="cb122-2" class="hljs-ln-code"><a href="" aria-label="2"></a><span class="co"># ──► modulation-3.maxpat</span></span>
+<span id="cb122-3" class="hljs-ln-code"><a href="" aria-label="3"></a><span class="co">#     ui.js</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2rnbo" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2rnbo</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+
+</div>
+<ul>
+<li><code>faust2rnbo</code> writes a Max patch with an <code>rnbo~</code> object. Inside it are a <code>codebox~</code> with our <strong>translated program</strong>, one <code>param</code> per slider/button, and the <code>out~</code> outputs. It also adds <strong>sliders</strong> (<code>attrui</code>) next to <code>rnbo~</code>.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb123" data-filename="Terminal" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb123-1"><a href="" aria-label="1"></a><span class="ex">faust2rnbo</span> modulation-3.dsp</span>
+<span id="cb123-2"><a href="" aria-label="2"></a><span class="co"># ──► modulation-3.maxpat</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>inside rnbo~</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb124" data-filename="inside rnbo~" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb124-1"><a href="" aria-label="1"></a>[codebox~]          [param Attack ...]</span>
+<span id="cb124-2"><a href="" aria-label="2"></a> |      |           [param Decay ...]</span>
+<span id="cb124-3"><a href="" aria-label="3"></a>[out~ 1][out~ 2]    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2rnbo-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2rnbo</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li><code>faust2rnbo</code> writes a Max patch with an <code>rnbo~</code> object. Inside it are a <code>codebox~</code> with our <strong>translated program</strong>, one <code>param</code> per slider/button, and the <code>out~</code> outputs. It also adds <strong>sliders</strong> (<code>attrui</code>) next to <code>rnbo~</code>.</li>
+</ul>
+</div>
+<ul>
+<li>Click the <strong>toggle</strong> to start the audio.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb125" data-filename="Terminal" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb125-1"><a href="" aria-label="1"></a><span class="ex">faust2rnbo</span> modulation-3.dsp</span>
+<span id="cb125-2"><a href="" aria-label="2"></a><span class="co"># ──► modulation-3.maxpat</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>inside rnbo~</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb126" data-filename="inside rnbo~" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb126-1"><a href="" aria-label="1"></a>[codebox~]          [param Attack ...]</span>
+<span id="cb126-2"><a href="" aria-label="2"></a> |      |           [param Decay ...]</span>
+<span id="cb126-3"><a href="" aria-label="3"></a>[out~ 1][out~ 2]    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2rnbo-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2rnbo</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li><code>faust2rnbo</code> writes a Max patch with an <code>rnbo~</code> object. Inside it are a <code>codebox~</code> with our <strong>translated program</strong>, one <code>param</code> per slider/button, and the <code>out~</code> outputs. It also adds <strong>sliders</strong> (<code>attrui</code>) next to <code>rnbo~</code>.</li>
+<li>Click the <strong>toggle</strong> to start the audio.</li>
+</ul>
+</div>
+<ul>
+<li>Careful: <code>faust2gen</code> and <code>faust2rnbo</code> both write <code>file.maxpat</code>, so the second <strong>replaces</strong> the first.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb127" data-filename="Terminal" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb127-1"><a href="" aria-label="1"></a><span class="ex">faust2rnbo</span> modulation-3.dsp</span>
+<span id="cb127-2"><a href="" aria-label="2"></a><span class="co"># ──► modulation-3.maxpat</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>inside rnbo~</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb128" data-filename="inside rnbo~" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb128-1"><a href="" aria-label="1"></a>[codebox~]          [param Attack ...]</span>
+<span id="cb128-2"><a href="" aria-label="2"></a> |      |           [param Decay ...]</span>
+<span id="cb128-3"><a href="" aria-label="3"></a>[out~ 1][out~ 2]    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="faust2rnbo-3" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">faust2rnbo</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li><code>faust2rnbo</code> writes a Max patch with an <code>rnbo~</code> object. Inside it are a <code>codebox~</code> with our <strong>translated program</strong>, one <code>param</code> per slider/button, and the <code>out~</code> outputs. It also adds <strong>sliders</strong> (<code>attrui</code>) next to <code>rnbo~</code>.</li>
+<li>Click the <strong>toggle</strong> to start the audio.</li>
+<li>Careful: <code>faust2gen</code> and <code>faust2rnbo</code> both write <code>file.maxpat</code>, so the second <strong>replaces</strong> the first.</li>
+</ul>
+</div>
+<ul>
+<li><code>-midi</code> and <code>-nvoices 8</code> work here too. <code>faust2rnbo</code> needs <strong>Python 3</strong>: on macOS, it comes with Xcode’s command line tools.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb129" data-filename="Terminal" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb129-1"><a href="" aria-label="1"></a><span class="ex">faust2rnbo</span> modulation-3.dsp</span>
+<span id="cb129-2"><a href="" aria-label="2"></a><span class="co"># ──► modulation-3.maxpat</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>inside rnbo~</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb130" data-filename="inside rnbo~" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb130-1"><a href="" aria-label="1"></a>[codebox~]          [param Attack ...]</span>
+<span id="cb130-2"><a href="" aria-label="2"></a> |      |           [param Decay ...]</span>
+<span id="cb130-3"><a href="" aria-label="3"></a>[out~ 1][out~ 2]    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="rnbo-by-hand-with-codebox" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">RNBO: by hand, with codebox</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+
+</div>
+<ul>
+<li>Without <code>faust2rnbo</code> (Windows without Python, for instance), the Faust compiler alone does the translation: <code>-lang codebox</code>, in <strong>double</strong> precision like RNBO.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb131" data-filename="Terminal" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb131-1"><a href="" aria-label="1"></a><span class="ex">faust</span> <span class="at">-lang</span> codebox <span class="at">-double</span> <span class="dt">\</span></span>
+<span id="cb131-2"><a href="" aria-label="2"></a>      modulation-3.dsp <span class="at">-o</span> modulation-3.codebox</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>modulation-3.codebox (start)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb132" data-filename="modulation-3.codebox (start)" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb132-1"><a href="" aria-label="1"></a>// Params</span>
+<span id="cb132-2"><a href="" aria-label="2"></a>@param({min: 0.0, max: 1.0}) Attack = 0.5;</span>
+<span id="cb132-3"><a href="" aria-label="3"></a>@param({min: 0.0, max: 1.0}) Decay = 0.5;</span>
+<span id="cb132-4"><a href="" aria-label="4"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="rnbo-by-hand-with-codebox-1" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">RNBO: by hand, with codebox</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Without <code>faust2rnbo</code> (Windows without Python, for instance), the Faust compiler alone does the translation: <code>-lang codebox</code>, in <strong>double</strong> precision like RNBO.</li>
+</ul>
+</div>
+<ul>
+<li>In an <code>rnbo~</code> patcher, create a <code>codebox~</code>, <strong>paste</strong> the content of the <code>.codebox</code> file, and connect its outlets to <code>out~ 1</code>, <code>out~ 2</code>.</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb133" data-filename="Terminal" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb133-1"><a href="" aria-label="1"></a><span class="ex">faust</span> <span class="at">-lang</span> codebox <span class="at">-double</span> <span class="dt">\</span></span>
+<span id="cb133-2"><a href="" aria-label="2"></a>      modulation-3.dsp <span class="at">-o</span> modulation-3.codebox</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>modulation-3.codebox (start)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb134" data-filename="modulation-3.codebox (start)" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb134-1"><a href="" aria-label="1"></a>// Params</span>
+<span id="cb134-2"><a href="" aria-label="2"></a>@param({min: 0.0, max: 1.0}) Attack = 0.5;</span>
+<span id="cb134-3"><a href="" aria-label="3"></a>@param({min: 0.0, max: 1.0}) Decay = 0.5;</span>
+<span id="cb134-4"><a href="" aria-label="4"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<!-- ----------------------------------------------------------------------- -->
+</section>
+<section id="rnbo-by-hand-with-codebox-2" class="slide level2" data-auto-animate="true">
+<h2 data-id="quarto-animate-title">RNBO: by hand, with codebox</h2>
+<!-- ----------------------------------------------------------------------- -->
+<div class="columns faust-layout">
+<div class="column add-space" style="width:50%;">
+<div style="font-size: 90%;">
+<div style="opacity: 0.5">
+<ul>
+<li>Without <code>faust2rnbo</code> (Windows without Python, for instance), the Faust compiler alone does the translation: <code>-lang codebox</code>, in <strong>double</strong> precision like RNBO.</li>
+<li>In an <code>rnbo~</code> patcher, create a <code>codebox~</code>, <strong>paste</strong> the content of the <code>.codebox</code> file, and connect its outlets to <code>out~ 1</code>, <code>out~ 2</code>.</li>
+</ul>
+</div>
+<ul>
+<li>Each slider becomes an <code>@param</code>: RNBO shows it as a <strong>parameter</strong> of <code>rnbo~</code> (message <code>Attack 0.1</code>, or an <code>attrui</code>).</li>
+</ul>
+</div>
+</div><div class="column" style="width:44%;">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>Terminal</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb135" data-filename="Terminal" data-code-line-numbers=""><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb135-1"><a href="" aria-label="1"></a><span class="ex">faust</span> <span class="at">-lang</span> codebox <span class="at">-double</span> <span class="dt">\</span></span>
+<span id="cb135-2"><a href="" aria-label="2"></a>      modulation-3.dsp <span class="at">-o</span> modulation-3.codebox</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>modulation-3.codebox (start)</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb136" data-filename="modulation-3.codebox (start)" data-code-line-numbers=""><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb136-1"><a href="" aria-label="1"></a>// Params</span>
+<span id="cb136-2"><a href="" aria-label="2"></a>@param({min: 0.0, max: 1.0}) Attack = 0.5;</span>
+<span id="cb136-3"><a href="" aria-label="3"></a>@param({min: 0.0, max: 1.0}) Decay = 0.5;</span>
+<span id="cb136-4"><a href="" aria-label="4"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div></div>
 

@@ -445,3 +445,522 @@ void MainComponent::getNextAudioBlock (const juce::AudioSourceChannelInfo& buffe
 ```
 :::
 ::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 95%;"}
+::: {style="opacity: 0.5"}
+:::
+- Instead of pasting our DSP code into JUCE **by hand**, Faust can **generate a complete JUCE project** from a `.dsp` file, with the `faust2juce` script.
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="faust2juce ampmod.dsp"}
+ampmod.dsp
+ampmod/                      # generated folder
+  - FaustPluginProcessor.cpp # our DSP + JUCE glue
+  - ampmod.jucer             # project for the Projucer
+  - CMakeLists.txt           # project for CMake
+  - JuceLibraryCode/
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 95%;"}
+::: {style="opacity: 0.5"}
+- Instead of pasting our DSP code into JUCE **by hand**, Faust can **generate a complete JUCE project** from a `.dsp` file, with the `faust2juce` script.
+:::
+- The project contains **our DSP**, the **glue code** for JUCE, and a **generic interface** (sliders, buttons...) built from our Faust UI elements.
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="faust2juce ampmod.dsp"}
+ampmod.dsp
+ampmod/                      # generated folder
+  - FaustPluginProcessor.cpp # our DSP + JUCE glue
+  - ampmod.jucer             # project for the Projucer
+  - CMakeLists.txt           # project for CMake
+  - JuceLibraryCode/
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 95%;"}
+::: {style="opacity: 0.5"}
+- Instead of pasting our DSP code into JUCE **by hand**, Faust can **generate a complete JUCE project** from a `.dsp` file, with the `faust2juce` script.
+- The project contains **our DSP**, the **glue code** for JUCE, and a **generic interface** (sliders, buttons...) built from our Faust UI elements.
+:::
+- We will build it with **CMake**: it works the **same way on macOS and Windows**, and it **downloads JUCE automatically** (no Projucer needed).
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="faust2juce ampmod.dsp"}
+ampmod.dsp
+ampmod/                      # generated folder
+  - FaustPluginProcessor.cpp # our DSP + JUCE glue
+  - ampmod.jucer             # project for the Projucer
+  - CMakeLists.txt           # project for CMake
+  - JuceLibraryCode/
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 95%;"}
+::: {style="opacity: 0.5"}
+- Instead of pasting our DSP code into JUCE **by hand**, Faust can **generate a complete JUCE project** from a `.dsp` file, with the `faust2juce` script.
+- The project contains **our DSP**, the **glue code** for JUCE, and a **generic interface** (sliders, buttons...) built from our Faust UI elements.
+- We will build it with **CMake**: it works the **same way on macOS and Windows**, and it **downloads JUCE automatically** (no Projucer needed).
+:::
+- One build gives us **both** a **standalone application** and a **VST3 plugin** (and an **AU** plugin on macOS).
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="faust2juce ampmod.dsp"}
+ampmod.dsp
+ampmod/                      # generated folder
+  - FaustPluginProcessor.cpp # our DSP + JUCE glue
+  - ampmod.jucer             # project for the Projucer
+  - CMakeLists.txt           # project for CMake
+  - JuceLibraryCode/
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: what to install {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns}
+::: {.column width="48%"}
+### macOS
+::: {style="font-size: 80%;"}
+- **Xcode** (App Store), then in a **Terminal**:
+```bash
+xcode-select --install
+```
+- **Faust** (2.95.5 or newer) and **CMake**, with [Homebrew](https://brew.sh):
+```bash
+brew install faust cmake
+```
+- Check that everything is found:
+```bash
+faust --version
+cmake --version
+```
+:::
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Windows
+::: {style="font-size: 80%;"}
+- **Visual Studio 2026** (Community), with the ***Desktop development with C++*** workload (it includes **CMake**).
+- **[Git for Windows](https://git-scm.com/download/win)**: it also installs ***Git Bash***, which we need to run `faust2juce`.
+- **Faust** (2.95.5 or newer): `Faust-...-win64.exe` from the [Faust releases](https://github.com/grame-cncm/faust/releases).
+- In **Git Bash**, check that Faust is found:
+```bash
+export PATH="$PATH:/c/Program Files/Faust/bin"
+faust --version
+```
+:::
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: (1) generate the project {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 95%;"}
+::: {style="opacity: 0.5"}
+:::
+- Open a **Terminal** (macOS) or **Git Bash** (Windows), go to the folder of your `.dsp` file, and run `faust2juce` on it.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="1-3|5-8|10-11" filename="Terminal (macOS)"}
+cd ~/Documents/my-project
+faust2juce ampmod.dsp
+ls ampmod
+
+# Git Bash (Windows):
+export PATH="$PATH:/c/Program Files/Faust/bin"
+cd ~/Documents/my-project
+faust2juce ampmod.dsp
+
+# A MIDI synthesizer with 8 voices:
+faust2juce -midi -nvoices 8 mysynth.dsp
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: (1) generate the project {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 95%;"}
+::: {style="opacity: 0.5"}
+- Open a **Terminal** (macOS) or **Git Bash** (Windows), go to the folder of your `.dsp` file, and run `faust2juce` on it.
+:::
+- It creates a **folder with the same name** as the `.dsp` file.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal (macOS)"}
+cd ~/Documents/my-project
+faust2juce ampmod.dsp
+ls ampmod
+
+# Git Bash (Windows):
+export PATH="$PATH:/c/Program Files/Faust/bin"
+cd ~/Documents/my-project
+faust2juce ampmod.dsp
+
+# A MIDI synthesizer with 8 voices:
+faust2juce -midi -nvoices 8 mysynth.dsp
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: (1) generate the project {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 95%;"}
+::: {style="opacity: 0.5"}
+- Open a **Terminal** (macOS) or **Git Bash** (Windows), go to the folder of your `.dsp` file, and run `faust2juce` on it.
+- It creates a **folder with the same name** as the `.dsp` file.
+:::
+- For a **synthesizer** played with **MIDI**, add `-midi -nvoices 8` (8 voices of polyphony).
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal (macOS)"}
+cd ~/Documents/my-project
+faust2juce ampmod.dsp
+ls ampmod
+
+# Git Bash (Windows):
+export PATH="$PATH:/c/Program Files/Faust/bin"
+cd ~/Documents/my-project
+faust2juce ampmod.dsp
+
+# A MIDI synthesizer with 8 voices:
+faust2juce -midi -nvoices 8 mysynth.dsp
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: (2) build it {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Open a **Terminal** (macOS) or **Git Bash** (Windows), go to the folder of your `.dsp` file, and run `faust2juce` on it.
+:::
+- From the **same folder**, two **CMake** commands: the first one **prepares** the build (in a `build/` folder), the second one **compiles**.
+  - On **Windows**, run them in the ***Developer PowerShell for VS 2026*** (start menu).
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="1|2" filename="Terminal / Developer PowerShell"}
+cmake -S ampmod -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+```
+```{.text code-line-numbers="" filename="~/Documents/my-project"}
+ampmod.dsp
+ampmod/    # generated by faust2juce
+build/     # generated by CMake
+```
+:::
+::::
+
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: (2) build it {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Open a **Terminal** (macOS) or **Git Bash** (Windows), go to the folder of your `.dsp` file, and run `faust2juce` on it.
+- From the **same folder**, two **CMake** commands: the first one **prepares** the build (in a `build/` folder), the second one **compiles**.
+  - On **Windows**, run them in the ***Developer PowerShell for VS 2026*** (start menu).
+:::
+- The **first time**, CMake **downloads JUCE** and compiles it: it takes a few minutes. The next times are **much faster**.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal / Developer PowerShell"}
+cmake -S ampmod -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+```
+```{.text code-line-numbers="" filename="~/Documents/my-project"}
+ampmod.dsp
+ampmod/    # generated by faust2juce
+build/     # generated by CMake
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: (2) build it {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Open a **Terminal** (macOS) or **Git Bash** (Windows), go to the folder of your `.dsp` file, and run `faust2juce` on it.
+- From the **same folder**, two **CMake** commands: the first one **prepares** the build (in a `build/` folder), the second one **compiles**.
+  - On **Windows**, run them in the ***Developer PowerShell for VS 2026*** (start menu).
+- The **first time**, CMake **downloads JUCE** and compiles it: it takes a few minutes. The next times are **much faster**.
+:::
+- Keep `build/` **next to** the generated folder, not inside it: `faust2juce` **erases** its folder every time it runs.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal / Developer PowerShell"}
+cmake -S ampmod -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+```
+```{.text code-line-numbers="" filename="~/Documents/my-project"}
+ampmod.dsp
+ampmod/    # generated by faust2juce
+build/     # generated by CMake
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: (3) try it {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+:::
+- Everything is in `build/ampmod_artefacts/Release/`.
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="build/ampmod_artefacts/Release/"}
+- Standalone/
+    - ampmod.app        # macOS
+    - ampmod.exe        # Windows
+- VST3/
+    - ampmod.vst3
+- AU/                   # macOS only
+    - ampmod.component
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: (3) try it {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Everything is in `build/ampmod_artefacts/Release/`.
+:::
+- Start with the **standalone** application: `ampmod.app` (macOS) or `ampmod.exe` (Windows).
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="build/ampmod_artefacts/Release/"}
+- Standalone/
+    - ampmod.app        # macOS
+    - ampmod.exe        # Windows
+- VST3/
+    - ampmod.vst3
+- AU/                   # macOS only
+    - ampmod.component
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: (3) try it {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Everything is in `build/ampmod_artefacts/Release/`.
+- Start with the **standalone** application: `ampmod.app` (macOS) or `ampmod.exe` (Windows).
+:::
+- To use the **VST3 plugin** in a **DAW** (Reaper, Ableton Live...), copy `ampmod.vst3` to the **plugin folder** of your system, then **rescan** the plugins in your DAW:
+  - **macOS**: `~/Library/Audio/Plug-Ins/VST3/`
+  - **Windows**: `C:\Program Files\Common Files\VST3\`
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="build/ampmod_artefacts/Release/"}
+- Standalone/
+    - ampmod.app        # macOS
+    - ampmod.exe        # Windows
+- VST3/
+    - ampmod.vst3
+- AU/                   # macOS only
+    - ampmod.component
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: (4) change the DSP, rebuild {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+:::
+- Each time you **modify** your `.dsp` file: run `faust2juce` again, then **only the second** CMake command.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="after each change"}
+faust2juce ampmod.dsp
+cmake --build build --config Release
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: (4) change the DSP, rebuild {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Each time you **modify** your `.dsp` file: run `faust2juce` again, then **only the second** CMake command.
+:::
+- On **macOS**, add `-DFAUST_COPY_PLUGINS=ON` to the first CMake command (once): the plugins are then **copied automatically** to the plugin folders after each build.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="after each change"}
+faust2juce ampmod.dsp
+cmake --build build --config Release
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: (4) change the DSP, rebuild {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Each time you **modify** your `.dsp` file: run `faust2juce` again, then **only the second** CMake command.
+- On **macOS**, add `-DFAUST_COPY_PLUGINS=ON` to the first CMake command (once): the plugins are then **copied automatically** to the plugin folders after each build.
+:::
+- If `faust2juce` doesn't work on your computer, **the generated folder is the same for every system**: generate it on another computer (a classmate, or me), copy it, and do step **(2)**.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="after each change"}
+faust2juce ampmod.dsp
+cmake --build build --config Release
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: with the Projucer {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+:::
+- We can also open the generated `.jucer` file with the **Projucer**, like in our first tutorial. Two things to know:
+  - It looks for the **JUCE modules** in `../../modules`: either **move the folder** into `JUCE/examples/`, or give the path to `faust2juce` with `-jucemodulesdir`.
+  - Its exporters are **Xcode**, **Visual Studio 2019** and **2022**: on Windows, **add** a ***Visual Studio 2026*** exporter in the Projucer.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal (macOS)"}
+faust2juce -jucemodulesdir ~/JUCE/modules ampmod.dsp
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faust2juce: with the Projucer {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- We can also open the generated `.jucer` file with the **Projucer**, like in our first tutorial. Two things to know:
+  - It looks for the **JUCE modules** in `../../modules`: either **move the folder** into `JUCE/examples/`, or give the path to `faust2juce` with `-jucemodulesdir`.
+  - Its exporters are **Xcode**, **Visual Studio 2019** and **2022**: on Windows, **add** a ***Visual Studio 2026*** exporter in the Projucer.
+:::
+- Use **either** CMake **or** the Projucer on the same generated folder, not both: saving in the Projucer **replaces** a file used by the CMake build.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal (macOS)"}
+faust2juce -jucemodulesdir ~/JUCE/modules ampmod.dsp
+```
+:::
+::::

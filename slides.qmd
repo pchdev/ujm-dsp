@@ -213,3 +213,6 @@ format:
 # JUCE
 {{< include faust/juce.qmd >}}
 
+# Max & RNBO
+{{< include faust/max.qmd >}}
+

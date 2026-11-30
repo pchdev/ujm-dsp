@@ -1,0 +1,497 @@
+<!-- ----------------------------------------------------------------------- -->
+## Faust in Max: two routes {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+:::
+- ***`faustgen~`***: a Max object that **contains the Faust compiler**. We write (or load) Faust code in Max, it is **compiled on the fly** when we close the editor: ideal for **prototyping**.
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="two routes"}
+faustgen~
+  .dsp ──► faustgen~ (Max)
+         compiled when the
+         editor is closed
+
+RNBO
+  .dsp ──► faust2rnbo ──► codebox~ in rnbo~
+                         └─► export: VST3/AU,
+                             Web, Pi, C++
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## Faust in Max: two routes {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- ***`faustgen~`***: a Max object that **contains the Faust compiler**. We write (or load) Faust code in Max, it is **compiled on the fly** when we close the editor: ideal for **prototyping**.
+:::
+- ***RNBO***: Max's environment for patches that can be **exported** (VST3/AU plug-ins, Web, Raspberry Pi, C++). RNBO doesn't run Faust itself: Faust **translates** our program into RNBO's own language (***codebox***).
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="two routes"}
+faustgen~
+  .dsp ──► faustgen~ (Max)
+         compiled when the
+         editor is closed
+
+RNBO
+  .dsp ──► faust2rnbo ──► codebox~ in rnbo~
+                         └─► export: VST3/AU,
+                             Web, Pi, C++
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## Faust in Max: two routes {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- ***`faustgen~`***: a Max object that **contains the Faust compiler**. We write (or load) Faust code in Max, it is **compiled on the fly** when we close the editor: ideal for **prototyping**.
+- ***RNBO***: Max's environment for patches that can be **exported** (VST3/AU plug-ins, Web, Raspberry Pi, C++). RNBO doesn't run Faust itself: Faust **translates** our program into RNBO's own language (***codebox***).
+:::
+- `faustgen~` is free; RNBO needs a **licence**, separate from Max's.
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="two routes"}
+faustgen~
+  .dsp ──► faustgen~ (Max)
+         compiled when the
+         editor is closed
+
+RNBO
+  .dsp ──► faust2rnbo ──► codebox~ in rnbo~
+                         └─► export: VST3/AU,
+                             Web, Pi, C++
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faustgen: install {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+:::
+- Download `faustgen` from the **Faust releases page** on GitHub (`grame-cncm/faust`, *Assets*):
+  - **macOS**: `faustgen-<version>-arm64.dmg` (Apple Silicon) or `-x64.dmg` (Intel).
+  - **Windows**: `faustgen-<version>-win64.zip`.
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="where to copy"}
+faustgen/  ──►  Documents/Max 9/Packages/
+
+sndfile.dll (Windows)
+           ──►  C:\Program Files\Cycling '74\Max 9\
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faustgen: install {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Download `faustgen` from the **Faust releases page** on GitHub (`grame-cncm/faust`, *Assets*):
+  - **macOS**: `faustgen-<version>-arm64.dmg` (Apple Silicon) or `-x64.dmg` (Intel).
+  - **Windows**: `faustgen-<version>-win64.zip`.
+:::
+- Copy the `faustgen` **folder** into Max's `Packages` folder, then **restart Max**.
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="where to copy"}
+faustgen/  ──►  Documents/Max 9/Packages/
+
+sndfile.dll (Windows)
+           ──►  C:\Program Files\Cycling '74\Max 9\
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faustgen: install {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Download `faustgen` from the **Faust releases page** on GitHub (`grame-cncm/faust`, *Assets*):
+  - **macOS**: `faustgen-<version>-arm64.dmg` (Apple Silicon) or `-x64.dmg` (Intel).
+  - **Windows**: `faustgen-<version>-win64.zip`.
+- Copy the `faustgen` **folder** into Max's `Packages` folder, then **restart Max**.
+:::
+- **Windows** only: also copy `sndfile.dll` into Max's install folder. If Max complains about a missing `msvcp140.dll` or `vcruntime140.dll`, run `vc_redist.x64.exe` (both files are in the zip).
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="where to copy"}
+faustgen/  ──►  Documents/Max 9/Packages/
+
+sndfile.dll (Windows)
+           ──►  C:\Program Files\Cycling '74\Max 9\
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faustgen: write Faust in Max {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+:::
+- Create a `faustgen~` object (by default: a stereo pass-through), **double-click** on it → ***Edit DSP code***.
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="Max patch"}
+[ Attack 0.1 (    [ Trigger 1 (
+        \          /
+         [faustgen~]
+          |       |
+         [ezdac~    ]
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faustgen: write Faust in Max {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Create a `faustgen~` object (by default: a stereo pass-through), **double-click** on it → ***Edit DSP code***.
+:::
+- **Close** the editor: the code is **compiled**, and the object gets **as many inlets and outlets** as our `process` has inputs and outputs.
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="Max patch"}
+[ Attack 0.1 (    [ Trigger 1 (
+        \          /
+         [faustgen~]
+          |       |
+         [ezdac~    ]
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faustgen: write Faust in Max {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Create a `faustgen~` object (by default: a stereo pass-through), **double-click** on it → ***Edit DSP code***.
+- **Close** the editor: the code is **compiled**, and the object gets **as many inlets and outlets** as our `process` has inputs and outputs.
+:::
+- **Sliders and buttons** are controlled with **messages** in the **left inlet**: `<label> <value>`. ***View DSP parameters*** (double-click menu) prints their names in the **Max console**.
+:::
+:::
+
+::: {.column width="44%"}
+```{.text code-line-numbers="" filename="Max patch"}
+[ Attack 0.1 (    [ Trigger 1 (
+        \          /
+         [faustgen~]
+          |       |
+         [ezdac~    ]
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faustgen: from a .dsp file {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+:::
+- We can also keep our code in a `.dsp` file, edited in our **usual editor**: the `read file.dsp` message **loads and compiles** it. After each change, send `read` again.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal"}
+faust2gen modulation-3.dsp
+# ──► modulation-3.maxpat
+#     ui.js
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faustgen: from a .dsp file {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- We can also keep our code in a `.dsp` file, edited in our **usual editor**: the `read file.dsp` message **loads and compiles** it. After each change, send `read` again.
+:::
+- `faust2gen` writes a **ready-made patch** for a `.dsp`: a `faustgen~` with this `read` message, and **sliders created automatically** after each compilation. Keep the `.maxpat`, `ui.js` and `.dsp` files **in the same folder**.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal"}
+faust2gen modulation-3.dsp
+# ──► modulation-3.maxpat
+#     ui.js
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faustgen: from a .dsp file {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- We can also keep our code in a `.dsp` file, edited in our **usual editor**: the `read file.dsp` message **loads and compiles** it. After each change, send `read` again.
+- `faust2gen` writes a **ready-made patch** for a `.dsp`: a `faustgen~` with this `read` message, and **sliders created automatically** after each compilation. Keep the `.maxpat`, `ui.js` and `.dsp` files **in the same folder**.
+:::
+- `-nvoices 8`: a **polyphonic** patch, played with MIDI.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal"}
+faust2gen modulation-3.dsp
+# ──► modulation-3.maxpat
+#     ui.js
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## faust2rnbo {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+:::
+- `faust2rnbo` writes a Max patch with an `rnbo~` object. Inside it are a `codebox~` with our **translated program**, one `param` per slider/button, and the `out~` outputs. It also adds **sliders** (`attrui`) next to `rnbo~`.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal"}
+faust2rnbo modulation-3.dsp
+# ──► modulation-3.maxpat
+```
+
+```{.text code-line-numbers="" filename="inside rnbo~"}
+[codebox~]          [param Attack ...]
+ |      |           [param Decay ...]
+[out~ 1][out~ 2]    ...
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faust2rnbo {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- `faust2rnbo` writes a Max patch with an `rnbo~` object. Inside it are a `codebox~` with our **translated program**, one `param` per slider/button, and the `out~` outputs. It also adds **sliders** (`attrui`) next to `rnbo~`.
+:::
+- Click the **toggle** to start the audio.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal"}
+faust2rnbo modulation-3.dsp
+# ──► modulation-3.maxpat
+```
+
+```{.text code-line-numbers="" filename="inside rnbo~"}
+[codebox~]          [param Attack ...]
+ |      |           [param Decay ...]
+[out~ 1][out~ 2]    ...
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faust2rnbo {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- `faust2rnbo` writes a Max patch with an `rnbo~` object. Inside it are a `codebox~` with our **translated program**, one `param` per slider/button, and the `out~` outputs. It also adds **sliders** (`attrui`) next to `rnbo~`.
+- Click the **toggle** to start the audio.
+:::
+- Careful: `faust2gen` and `faust2rnbo` both write `file.maxpat`, so the second **replaces** the first.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal"}
+faust2rnbo modulation-3.dsp
+# ──► modulation-3.maxpat
+```
+
+```{.text code-line-numbers="" filename="inside rnbo~"}
+[codebox~]          [param Attack ...]
+ |      |           [param Decay ...]
+[out~ 1][out~ 2]    ...
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## faust2rnbo {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- `faust2rnbo` writes a Max patch with an `rnbo~` object. Inside it are a `codebox~` with our **translated program**, one `param` per slider/button, and the `out~` outputs. It also adds **sliders** (`attrui`) next to `rnbo~`.
+- Click the **toggle** to start the audio.
+- Careful: `faust2gen` and `faust2rnbo` both write `file.maxpat`, so the second **replaces** the first.
+:::
+- `-midi` and `-nvoices 8` work here too. `faust2rnbo` needs **Python 3**: on macOS, it comes with Xcode's command line tools.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal"}
+faust2rnbo modulation-3.dsp
+# ──► modulation-3.maxpat
+```
+
+```{.text code-line-numbers="" filename="inside rnbo~"}
+[codebox~]          [param Attack ...]
+ |      |           [param Decay ...]
+[out~ 1][out~ 2]    ...
+```
+:::
+::::
+
+<!-- ----------------------------------------------------------------------- -->
+## RNBO: by hand, with codebox {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+:::
+- Without `faust2rnbo` (Windows without Python, for instance), the Faust compiler alone does the translation: `-lang codebox`, in **double** precision like RNBO.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal"}
+faust -lang codebox -double \
+      modulation-3.dsp -o modulation-3.codebox
+```
+
+```{.text code-line-numbers="" filename="modulation-3.codebox (start)"}
+// Params
+@param({min: 0.0, max: 1.0}) Attack = 0.5;
+@param({min: 0.0, max: 1.0}) Decay = 0.5;
+...
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## RNBO: by hand, with codebox {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Without `faust2rnbo` (Windows without Python, for instance), the Faust compiler alone does the translation: `-lang codebox`, in **double** precision like RNBO.
+:::
+- In an `rnbo~` patcher, create a `codebox~`, **paste** the content of the `.codebox` file, and connect its outlets to `out~ 1`, `out~ 2`.
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal"}
+faust -lang codebox -double \
+      modulation-3.dsp -o modulation-3.codebox
+```
+
+```{.text code-line-numbers="" filename="modulation-3.codebox (start)"}
+// Params
+@param({min: 0.0, max: 1.0}) Attack = 0.5;
+@param({min: 0.0, max: 1.0}) Decay = 0.5;
+...
+```
+:::
+::::
+<!-- ----------------------------------------------------------------------- -->
+## RNBO: by hand, with codebox {auto-animate=true}
+<!-- ----------------------------------------------------------------------- -->
+
+:::: {.columns .faust-layout}
+::: {.column width="50%" .add-space}
+::: {style="font-size: 90%;"}
+::: {style="opacity: 0.5"}
+- Without `faust2rnbo` (Windows without Python, for instance), the Faust compiler alone does the translation: `-lang codebox`, in **double** precision like RNBO.
+- In an `rnbo~` patcher, create a `codebox~`, **paste** the content of the `.codebox` file, and connect its outlets to `out~ 1`, `out~ 2`.
+:::
+- Each slider becomes an `@param`: RNBO shows it as a **parameter** of `rnbo~` (message `Attack 0.1`, or an `attrui`).
+:::
+:::
+
+::: {.column width="44%"}
+```{.bash code-line-numbers="" filename="Terminal"}
+faust -lang codebox -double \
+      modulation-3.dsp -o modulation-3.codebox
+```
+
+```{.text code-line-numbers="" filename="modulation-3.codebox (start)"}
+// Params
+@param({min: 0.0, max: 1.0}) Attack = 0.5;
+@param({min: 0.0, max: 1.0}) Decay = 0.5;
+...
+```
+:::
+::::

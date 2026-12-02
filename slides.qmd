@@ -11,6 +11,8 @@ faust-stepper-url: "https://pchdev.github.io/ujm-dsp/faust-stepper/"
 # ignores the project `resources` in _quarto.yml: list extra files here.
 resources:
   - faust-stepper/*
+  # Student projects built by scripts/build-pwa.mjs.
+  - pwa/**
 render:
   - slides.qmd
 preview:

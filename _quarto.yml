@@ -7,5 +7,6 @@ project:
     - faust/**
     - _extensions/sound-viz/sound-viz.js
     - faust-stepper/**
+    - pwa/**
   preview:
     watch-inputs: true
